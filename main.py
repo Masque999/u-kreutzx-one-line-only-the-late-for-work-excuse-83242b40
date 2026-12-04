@@ -16,6 +16,11 @@ ENTRY = (
 
 
 def main() -> int:
+    # The sealed gate accepts one line of 1-120 UTF-8 characters; refuse
+    # to write anything else rather than submit a malformed entry.
+    if not (1 <= len(ENTRY) <= 120 and "\n" not in ENTRY):
+        print("ENTRY must be a single line of 1-120 characters", file=sys.stderr)
+        return 1
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if not out_dir:
         print("MAKEFUN_OUTPUT_DIR is not set", file=sys.stderr)
